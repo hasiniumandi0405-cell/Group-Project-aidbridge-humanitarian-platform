@@ -30,7 +30,34 @@ namespace AidBridge.API.Controllers
 
             return Ok(volunteers);
         }
+        // GET: api/volunteers/search
+        [HttpGet("search")]
+        public async Task<IActionResult> Search(
+            [FromQuery] string? availability,
+            [FromQuery] string? skill)
+        {
+            var query = _context.Volunteers
+                .AsNoTracking()
+                .AsQueryable();
 
+            if (!string.IsNullOrWhiteSpace(availability))
+            {
+                query = query.Where(v =>
+                    v.Availability == availability);
+            }
+
+            if (!string.IsNullOrWhiteSpace(skill))
+            {
+                query = query.Where(v =>
+                    v.SkillsJson.Contains(skill));
+            }
+
+            var volunteers = await query
+                .OrderBy(v => v.Name)
+                .ToListAsync();
+
+            return Ok(volunteers);
+        }
         // GET: api/volunteers/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(string id)
