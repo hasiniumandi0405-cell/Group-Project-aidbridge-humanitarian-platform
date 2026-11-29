@@ -1,4 +1,4 @@
-cdimport React, { useState, useEffect, createContext, useContext } from 'react';
+import React, { useState, useEffect, createContext, useContext } from 'react';
 import API_BASE_URL from './api';
 import L from 'leaflet';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
@@ -1465,7 +1465,7 @@ const DashboardSidebar = ({
     { label: 'Donation Management', route: '/donations', icon: 'dollarSign', roles: [ROLES.ADMIN, ROLES.COORDINATOR] },
     { label: 'Volunteers Roster', route: '/volunteers', icon: 'users', roles: [ROLES.ADMIN, ROLES.COORDINATOR, ROLES.VOLUNTEER] },
     { label: 'Notifications', route: '/notifications', icon: 'bell', roles: Object.values(ROLES) },
-    { label: 'User Management System', route: '/users', icon: 'users', roles: [ROLES.ADMIN] },
+    { label: 'User Management', route: '/users', icon: 'users', roles: [ROLES.ADMIN] },
     { label: 'My Profile', route: '/profile', icon: 'user', roles: Object.values(ROLES) }
   ];
 
