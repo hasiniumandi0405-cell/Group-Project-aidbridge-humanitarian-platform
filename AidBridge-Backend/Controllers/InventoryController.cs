@@ -170,4 +170,38 @@ namespace AidBridge.API.Controllers
             });
         }
     }
+            return Ok(new
+        {
+        message = "Inventory issued successfully.",
+            resource,
+            inventoryLog = log
+    });
+    }
+
+// GET: api/inventory/low-stock?threshold=10
+[HttpGet("low-stock")]
+public async Task<IActionResult> GetLowStockInventory(
+    [FromQuery] int threshold = 10)
+{
+    if (threshold < 0)
+        return BadRequest("Threshold cannot be negative.");
+
+    var lowStock = await _context.Resources
+        .AsNoTracking()
+        .Where(r => r.AvailableQuantity <= threshold)
+        .OrderBy(r => r.AvailableQuantity)
+        .Select(r => new
+        {
+            r.Id,
+            r.Name,
+            r.Category,
+            r.TotalQuantity,
+            r.AvailableQuantity,
+            r.Unit
+        })
+        .ToListAsync();
+
+    return Ok(lowStock);
+}
+}
 }
