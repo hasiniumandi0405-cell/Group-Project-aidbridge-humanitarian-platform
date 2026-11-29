@@ -22,7 +22,7 @@ namespace AidBridge.API.Services
         {
             // Calculate priority score
             int priorityScore = CalculatePriorityScore(request);
-            priorityScore = Math.Min(priorityScore + (request.PeopleCount >= 10 ? 10 : 0), 100);
+
             // Detect potential duplicate requests
             var duplicates = await DetectPotentialDuplicatesAsync(
                 request.Description,
